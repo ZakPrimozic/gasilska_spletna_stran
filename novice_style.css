@@ -1,0 +1,160 @@
+body {
+    color: white;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.88)),
+        url('images/slika_z_avtom.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body.light-bg {
+    background: #f8f8f8;
+    color: #333;
+    background-image: none;
+}
+
+/* === Navbar (že imaš, samo za referenco) === */
+.navbar-inverse {
+    background-color: rgba(0,0,0,0.85);
+    border-color: #b22222;
+}
+
+/* === Naslovi === */
+h2, h3 {
+    color: #f35252;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h2 {
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+/* === Forme – enoten videz za vse inpute in textarea === */
+.form-control {
+    background-color: #303030;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 6px;
+}
+
+.form-control:focus {
+    border-color: #721515;
+    box-shadow: 0 0 12px rgba(255, 68, 68, 0.4);
+    background-color: #1f1e1e;
+    color: white;
+}
+
+.form-control::placeholder,
+.form-control::-webkit-input-placeholder {
+    color: #aaa;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.form-group label {
+    color: #f35252;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* === Gumbi === */
+.btn-danger {
+    background-color: #db3838;
+    border-color: #db3838;
+    font-weight: bold;
+    padding: 12px 32px;
+    border-radius: 6px;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: #6b0707;
+    border-color: #6b0707;
+}
+
+.btn-default {
+    background-color: #444;
+    color: white;
+    border-color: #666;
+}
+
+.btn-default:hover {
+    background-color: #555;
+    border-color: #777;
+}
+
+/* === Alerti === */
+.alert-success {
+    background-color: rgba(34, 139, 34, 0.8);
+    border-color: #1e7e1e;
+    color: white;
+}
+
+.alert-danger {
+    background-color: rgba(178, 34, 34, 0.8);
+    border-color: #8b0000;
+    color: white;
+}
+
+/* === Upload slike (posebej za dodaj novico) === */
+.custom-file-upload {
+    display: inline-block;
+    cursor: pointer;
+    background: #db3838;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.custom-file-upload:hover {
+    background: #6b0707;
+}
+
+.image-preview {
+    max-width: 100%;
+    max-height: 320px;
+    border: 2px solid #b22222;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(178, 34, 34, 0.4);
+    margin-top: 15px;
+}
+
+/* === Panel / kartica za forme === */
+.panel-default {
+    background: rgba(0, 0, 0, 0.65);
+    border-color: #b22222;
+    box-shadow: 0 8px 30px rgba(178, 34, 34, 0.35);
+}
+
+.panel-body {
+    padding: 25px;
+}
+
+/* === Dodatno za svetlejše strani (če jih imaš) === */
+.panel-default.light {
+    background: white;
+    border-color: #b22222;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.panel-default.light .form-control {
+    background: white;
+    border: 1px solid #ccc;
+    color: #333;
+}
+
+.panel-default.light .form-control:focus {
+    border-color: #b22222;
+    box-shadow: 0 0 8px rgba(178, 34, 34, 0.3);
+}
+
+.panel-default.light .form-group label {
+    color: #b22222;
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dodaj novico - Gasilci Železniki</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/novice_style.css">
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body style="padding-top: 70px;">
+<header>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#meni">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <img src="/static/images/logo_brez_odzadja.png" alt="Logo">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="meni">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="/">Domov</a></li>
+                    <li><a href="/o-drustvu">O društvu</a></li>
+                    <li class="active"><a href="/operativa">Operativa in oprema</a></li>
+                    <li><a href="/odbor">Odpravni odbor</a></li>
+                    <li><a href="/prvi-posredovalci">Prvi posredovalci</a></li>
+                    <li><a href="/kontakt">Kontakt</a></li>
+                    <li><a href="/gasilci">Gasilci</a></li>
+
+                    {% if session.admin_prijavljen %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="color: #ff0000; font-weight: bold;">
+                            Admin {{ session.admin_ime|default('') }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/admin/dodaj-novico">Dodaj novo novico</a></li>
+                            <li><a href="/admin/dodaj-opremo">Dodaj opremo</a></li>
+                            <li><a href="/admin/dodaj-intervencijo">Dodaj intervencijo</a></li>
+                            <li><a href="/admin/brisanje-novic">Brisanje novic</a></li>
+                            <li><a href="/admin/odjava">Odjava</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li><a href="/admin/prijava">Prijava kot admin</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+
+                <div class="page-header text-center">
+                    <h2>Dodaj novo novico</h2>
+                </div>
+
+                {% if sporocilo %}
+                    <div class="alert alert-success alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        {{ sporocilo }}
+                    </div>
+                {% endif %}
+
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <form method="post" action="" enctype="multipart/form-data">
+
+                            <div class="form-group">
+                                <label for="naslov">Naslov novice</label>
+                                <input type="text" name="naslov" id="naslov" class="form-control" required autofocus>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kratek_opis">Kratek opis / povzetek</label>
+                                <textarea name="kratek_opis" id="kratek_opis" class="form-control" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vsebina">Polna vsebina novice</label>
+                                <textarea name="vsebina" id="vsebina" class="form-control" rows="10" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Slika za novico</label>
+                                <input type="file" name="slika" id="slika" accept="image/jpeg,image/png,image/webp" style="display:none;">
+                                <label for="slika" class="custom-file-upload">
+                                    <span class="glyphicon glyphicon-picture"></span> Izberi sliko
+                                </label>
+                                <div class="image-preview-container">
+                                    <img id="preview" class="image-preview" alt="Predogled slike">
+                                </div>
+                            </div>
+
+                            <div class="form-actions text-right" style="margin-top: 30px;">
+                                <a href="/" class="btn btn-default btn-back">Nazaj</a>
+                                <button type="submit" class="btn btn-danger">Shrani novico</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script>
+        document.getElementById('slika').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('preview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

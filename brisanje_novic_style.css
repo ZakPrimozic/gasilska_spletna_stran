@@ -1,0 +1,120 @@
+/* === Body & ozadje === */
+body {
+    color: white;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.88)),
+        url('images/slika_gasilcob.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h2 {
+    color: #f35252;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* === Navbar === */
+.navbar-inverse {
+    background-color: rgba(0,0,0,0.85);
+    border-color: #b22222;
+}
+
+.navbar-inverse .navbar-brand img {
+    height: 50px; /* višina logotipa */
+    margin-top: -15px; /* poravnava z navbarjem */
+}
+
+/* === Tabela novic === */
+.table {
+    background: rgba(0,0,0,0.65);
+    color: white;
+    border: 1px solid #b22222;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.table th, .table td {
+    border-color: #b22222;
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: rgba(178,34,34,0.8);
+    color: white;
+    font-weight: bold;
+}
+
+.table td button {
+    font-weight: bold;
+}
+
+/* === Gumbi === */
+.btn-danger {
+    background-color: #db3838;
+    border-color: #db3838;
+    font-weight: bold;
+    padding: 8px 24px;
+    border-radius: 6px;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: #6b0707;
+    border-color: #6b0707;
+}
+
+.btn-default {
+    background-color: #444;
+    color: white;
+    border-color: #666;
+}
+
+.btn-default:hover {
+    background-color: #555;
+    border-color: #777;
+}
+
+/* === Alerti === */
+.alert-success {
+    background-color: rgba(34, 139, 34, 0.8);
+    border-color: #1e7e1e;
+    color: white;
+}
+
+.alert-danger {
+    background-color: rgba(178, 34, 34, 0.8);
+    border-color: #8b0000;
+    color: white;
+}
+
+/* === Panel / container okoli tabele === */
+.container {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #b22222;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(178, 34, 34, 0.4);
+}
+
+/* === Responsive prilagoditve === */
+@media (max-width: 768px) {
+    .table {
+        font-size: 14px;
+    }
+
+    .btn-danger {
+        padding: 6px 16px;
+    }
+
+    .navbar-inverse .navbar-brand img {
+        height: 40px;
+        margin-top: -10px;
+    }
+}

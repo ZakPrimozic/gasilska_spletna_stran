@@ -1,0 +1,150 @@
+/* ====================== ADMIN DODAJANJE - GASILSKI STIL ====================== */
+
+body {
+    color: white;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.88)),
+        url('../images/slika_gasilcob.jpg');   /* uporabi svojo sliko */
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navbar */
+.navbar-inverse {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    border-color: #b22222;
+}
+
+/* Glavni panel za forme */
+.panel {
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid #b22222;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(178, 34, 34, 0.4);
+    margin: 40px auto 0 auto;
+    max-width: 600px; /* omeji širino, da ne bo prevelik panel */
+}
+
+.panel-body {
+    padding: 35px 25px;
+}
+
+/* Naslovi */
+h2 {
+    color: #f35252;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 12px;
+}
+
+/* Labeli */
+.form-group label {
+    color: #f35252;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Input polja, textarea in select */
+.form-control {
+    background-color: #303030;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.form-control:focus {
+    border-color: #721515;
+    box-shadow: 0 0 12px rgba(255, 68, 68, 0.4);
+    background-color: #1f1e1e;
+    color: white;
+}
+
+.form-control::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+select.form-control {
+    background-color: #303030;
+    color: white;
+}
+
+/* Gumbi */
+.btn-danger {
+    background-color: #db3838;
+    border-color: #db3838;
+    font-weight: bold;
+    padding: 12px 28px;
+    border-radius: 6px;
+}
+
+.btn-danger:hover {
+    background-color: #6b0707;
+    border-color: #6b0707;
+}
+
+.btn-default {
+    background-color: #444;
+    color: white;
+    border-color: #666;
+    padding: 10px 24px;
+}
+
+.btn-default:hover {
+    background-color: #555;
+    border-color: #777;
+}
+
+/* Alerti (flash sporočila) */
+.alert-success {
+    background-color: rgba(34, 139, 34, 0.85);
+    border-color: #1e7e1e;
+    color: white;
+}
+
+.alert-danger {
+    background-color: rgba(178, 34, 34, 0.85);
+    border-color: #8b0000;
+    color: white;
+}
+
+/* Slika upload */
+.custom-file-upload {
+    display: inline-block;
+    cursor: pointer;
+    background: #db3838;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.custom-file-upload:hover {
+    background: #6b0707;
+}
+
+/* Predogled slike */
+.image-preview {
+    max-width: 100%;
+    max-height: 280px;
+    border: 2px solid #b22222;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* Footer */
+.site-footer {
+    background: rgba(0, 0, 0, 0.85);
+    color: #ccc;
+    margin-top: 80px;
+    padding: 30px 0;
+    text-align: center;
+}

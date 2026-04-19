@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Prvi posredovalci</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/prvi_posredevalci.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#meni">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <img src="/static/images/logo_brez_odzadja.png" alt="Logo">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="meni">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="/">Domov</a></li>
+                    <li><a href="/o-drustvu">O društvu</a></li>
+                    <li class="active"><a href="/operativa">Operativa in oprema</a></li>
+                    <li><a href="/odbor">Odpravni odbor</a></li>
+                    <li><a href="/prvi-posredovalci">Prvi posredovalci</a></li>
+                    <li><a href="/kontakt">Kontakt</a></li>
+                    <li><a href="/gasilci">Gasilci</a></li>
+
+                    {% if session.admin_prijavljen %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="color: #ff0000; font-weight: bold;">
+                            Admin {{ session.admin_ime|default('') }} <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/admin/dodaj-novico">Dodaj novo novico</a></li>
+                            <li><a href="/admin/dodaj-opremo">Dodaj opremo</a></li>
+                            <li><a href="/admin/dodaj-intervencijo">Dodaj intervencijo</a></li>
+                            <li><a href="/admin/brisanje-novic">Brisanje novic</a></li>
+                            <li><a href="/admin/odjava">Odjava</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li><a href="/admin/prijava">Prijava kot admin</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container prvi-posredovalci" style="margin-top: 100px; margin-bottom: 60px;">
+
+    <!-- NASLOV -->
+    <div class="text-center naslov">
+        <h1>Prvi posredovalci</h1>
+        <p class="lead">Hitro ukrepanje rešuje življenja</p>
+    </div>
+
+    <!-- HIGHLIGHT BOX -->
+    <div class="row" style="margin-top: 40px; margin-bottom: 40px;">
+        <div class="col-md-4 text-center">
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    <i class="fa fa-heartbeat fa-3x" style="color:#c8102e;"></i>
+                    <h4>Reševanje življenj</h4>
+                    <p>Prvi posredovalci nudijo nujno prvo pomoč pred prihodom reševalcev.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    <i class="fa fa-bolt fa-3x" style="color:#ffbb00;"></i>
+                    <h4>Hitro ukrepanje</h4>
+                    <p>Čas je ključnega pomena – vsaka minuta lahko reši življenje.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    <i class="fa fa-users fa-3x" style="color:#c8102e;"></i>
+                    <h4>Ekipa</h4>
+                    <p>Združujemo izkušene prostovoljce, ki sodelujejo z reševalci in gasilci.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KAJ SO -->
+    <section>
+        <h2>Kaj so prvi posredovalci?</h2>
+        <p>Prvi posredovalci so usposobljeni posamezniki, ki se odzovejo na nujne dogodke še pred prihodom reševalcev.</p>
+        <p>Njihova naloga je, da čim hitreje nudijo prvo pomoč in stabilizirajo stanje poškodovanih.</p>
+    </section>
+
+    <!-- KAJ DELAJO -->
+    <section>
+        <h2>Kaj delajo?</h2>
+        <ul>
+            <li>Nudenje prve pomoči</li>
+            <li>Uporaba AED (defibrilatorja)</li>
+            <li>Pomoč pri nesrečah</li>
+            <li>Sodelovanje z reševalci</li>
+        </ul>
+    </section>
+
+    <!-- KAKO DELUJEJO -->
+    <section>
+        <h2>Kako delujejo?</h2>
+        <ol>
+            <li>Klic na <strong>112</strong></li>
+            <li>Aktivacija sistema</li>
+            <li>Obvestilo posredovalcem</li>
+            <li>Prihod na kraj</li>
+            <li>Pomoč do prihoda reševalcev</li>
+        </ol>
+    </section>
+
+    <!-- OPREMA -->
+    <section>
+        <h2>Oprema</h2>
+        <div class="row oprema-row">
+
+            <div class="col-md-4 text-center oprema-item">
+                <img src="../static/images/aed.jpg" class="img-responsive center-block">
+                <h4>AED</h4>
+                <p>Defibrilator za pomoč pri srčnem zastoju.</p>
+            </div>
+
+            <div class="col-md-4 text-center oprema-item">
+                <img src="../static/images/prva_pomoc.jpg" class="img-responsive center-block">
+                <h4>Prva pomoč</h4>
+                <p>Oprema za osnovno oskrbo poškodb.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZAKAJ JE POMEMBNO -->
+    <section>
+        <h2>Zakaj je to pomembno?</h2>
+        <p>Pri srčnem zastoju se možnosti preživetja zmanjšujejo z vsako minuto.</p>
+        <p>Hitro ukrepanje prvih posredovalcev lahko reši življenje.</p>
+    </section>
+
+    <!-- EKIPA – CARD STYLE -->
+    <section>
+        <h2>Naša ekipa</h2>
+        <div class="row oprema-row">
+            {% for p in posredovalci %}
+            <div class="col-md-3 text-center oprema-item">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <i class="fa fa-user fa-5x" style="color:#c8102e;"></i>
+                        <h4>{{ p.ime }} {{ p.priimek }}</h4>
+                        <p>{{ p.vloga }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="text-center cta-div">
+        <a href="/kontakt" class="cta-btn">Pridruži se ekipi</a>
+    </div>
+
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 col-sm-6 footer-block">
+                <h4>Gasilci Železniki</h4>
+                <p>Prostovoljno gasilsko društvo Železniki</p>
+                <p class="copyright">
+                    © 2026 – Vse pravice pridržane<br>
+                    Spletno stran izdelal: <strong>Žak Primožič</strong>
+                </p>
+            </div>
+            <div class="col-md-4 col-sm-6 footer-block text-center">
+                <h4>Povezave</h4>
+                <ul class="footer-links">
+                    <li><a href="https://apl.gasilec.net/vulkan/login" target="_blank" rel="noopener">Vulkan</a></li>
+                </ul>
+                <div class="emergency-call">
+                    <img src="../static/images/klic_na_pomoc-removebg-preview.png" 
+                         alt="Klic v sili 112" 
+                         class="img-responsive center-block">
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-12 footer-block text-center">
+                <h4>Sledite nam</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/gasilizeleniki" 
+                       target="_blank" rel="noopener" 
+                       class="social-link" 
+                       title="Facebook">
+                        <i class="fa fa-facebook-square fa-3x"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gasilizeleniki" 
+                       target="_blank" rel="noopener" 
+                       class="social-link" 
+                       title="Instagram">
+                        <i class="fa fa-instagram fa-3x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

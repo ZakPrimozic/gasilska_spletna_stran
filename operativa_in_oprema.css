@@ -1,0 +1,70 @@
+.section-title {
+    color: #c8102e;
+    border-bottom: 3px solid #c8102e;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.operativa-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 -10px;
+}
+
+.operativa-card {
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 10px;
+    flex: 0 0 calc(33.333% - 20px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.operativa-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.operativa-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.operativa-card-body {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.operativa-card-footer {
+    padding: 10px 15px;
+    text-align: center;
+}
+
+/* Stanje opreme */
+.stanje-dostopno {
+    color: #28a745;
+    font-weight: bold;
+}
+.stanje-ne-dostopno {
+    color: #f0ad4e;
+    font-weight: bold;
+}
+
+@media (max-width: 992px) {
+    .operativa-card {
+        flex: 0 0 calc(50% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .operativa-card {
+        flex: 0 0 100%;
+    }
+}

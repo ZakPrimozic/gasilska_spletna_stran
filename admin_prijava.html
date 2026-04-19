@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prijava - Gasilci Železniki</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/admin_style.css">
+</head>
+<body style="padding-top: 70px;">
+
+    <div class="container">
+        <div class="login-container">
+
+            <div class="login-header">
+                <h2>Prijava za dodajanje novic</h2>
+                <p class="text-muted">Samo za administratorje PGD Železniki</p>
+            </div>
+
+            {% if napaka %}
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Zapri">&times;</button>
+                    {{ napaka }}
+                </div>
+            {% endif %}
+
+            <form method="post" action="">
+                <div class="form-group">
+                    <label for="email">Email naslov</label>
+                    <input type="email" name="email" id="email" class="form-control" required autofocus placeholder="primer@pgd-zelezniki.si">
+                </div>
+
+                <div class="form-group">
+                    <label for="geslo">Geslo</label>
+                    <input type="password" name="geslo" id="geslo" class="form-control" required placeholder="********">
+                </div>
+
+                <div class="form-actions text-center" style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-danger btn-lg btn-block">
+                        Prijava
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</body>
+</html>
